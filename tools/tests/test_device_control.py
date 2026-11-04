@@ -143,7 +143,7 @@ class WirelessAdbTest(DeviceFixture):
         self.settings.write_text(f"# Local settings\nADB_PORT={PHONE_PORT}\nOTHER=keep")
         result = self.run_make("pair", inputs=f"{PHONE_HOST}\n{PAIRING_PORT}\n")
         self.assertEqual(result.returncode, 0, result.stderr)
-        self.assertIn(f"ADB_HOST ?= {PHONE_HOST}", self.settings.read_text())
+        self.assertIn(f"ADB_HOST={PHONE_HOST}", self.settings.read_text())
         self.assertIn(f"ADB_PORT={PHONE_PORT}", self.settings.read_text())
         self.assertIn("OTHER=keep\n", self.settings.read_text())
         self.assertNotIn(PAIRING_PORT, self.settings.read_text())
@@ -154,7 +154,7 @@ class WirelessAdbTest(DeviceFixture):
         result = self.run_make("pair", inputs=f"{PHONE_HOST}\n{PAIRING_PORT}\n",
                                TEST_ADB_EXIT=str(CUSTOM_FAILURE_CODE))
         self.assertNotEqual(result.returncode, 0)
-        self.assertEqual(self.settings.read_text(), f"ADB_HOST ?= {PHONE_HOST}\n")
+        self.assertEqual(self.settings.read_text(), f"ADB_HOST={PHONE_HOST}\n")
 
     def test_connect_saves_and_reuses_defaults(self):
         first = self.run_make("connect", inputs=f"{PHONE_HOST}\n{PHONE_PORT}\n")
@@ -177,7 +177,7 @@ class WirelessAdbTest(DeviceFixture):
                     TEST_ADB_EXIT=str(exit_code),
                 )
                 self.assertNotEqual(result.returncode, 0)
-                self.assertIn("ADB_HOST ?= 198.51.100.20", self.settings.read_text())
+                self.assertIn("ADB_HOST=198.51.100.20", self.settings.read_text())
                 self.assertIn(f"ADB_PORT={PHONE_PORT}", self.settings.read_text())
                 self.assertNotIn(NEW_PORT, self.settings.read_text())
                 self.assertNotIn("Connection saved", result.stdout)
@@ -199,7 +199,18 @@ class WirelessAdbTest(DeviceFixture):
         self.assertEqual(result.returncode, 0, result.stderr)
         self.assertEqual(self.calls(self.adb_calls), [["connect", PHONE]])
         self.assertEqual(legacy.read_text(), PHONE_HOST + "\n")
-        self.assertIn(f"ADB_HOST ?= {PHONE_HOST}", self.settings.read_text())
+        self.assertIn(f"ADB_HOST={PHONE_HOST}", self.settings.read_text())
+
+    def test_pair_normalizes_old_make_assignments_for_docker_compose(self):
+        self.settings.write_text(
+            f"# Local defaults\nADB_HOST ?= {PHONE_HOST}\nADB_PORT ?= {PHONE_PORT}\nOTHER=keep\n"
+        )
+        result = self.run_make("pair", inputs=f"\n{PAIRING_PORT}\n")
+        self.assertEqual(result.returncode, 0, result.stderr)
+        self.assertIn(f"ADB_HOST={PHONE_HOST}\n", self.settings.read_text())
+        self.assertIn(f"ADB_PORT={PHONE_PORT}\n", self.settings.read_text())
+        self.assertIn("OTHER=keep\n", self.settings.read_text())
+        self.assertNotIn("?=", self.settings.read_text())
 
     def test_explicit_make_and_environment_defaults_override_file(self):
         for overrides, environment in (

@@ -52,6 +52,13 @@
 - Do not force-push or amend without user request.
 - Ask before changing devcontainer or build tooling.
 
+## Preserve Android signing and device trust
+- `.devcontainer/state/android/` holds the current Debug signing key, ADB keys, and ADB pairing state outside the container. It is mounted at `/home/vscode/.android` after container creation.
+- Never delete, replace, or regenerate Android keys as routine troubleshooting. Keep this directory private, excluded from Git, and included in a private backup.
+- Before rebuilding, recreating, removing, or replacing a container, verify that its active Android identity files match the saved host copies. Preserve legacy container keys before adding the mount; never overwrite a saved key on a mismatch.
+- Adding a mount does not change an already-running container. Before a later authorized recreation, recheck the active keys and saved copies, including any newly changed ADB pairing state.
+- Never uninstall the phone application to resolve a signing mismatch without explicit user permission; preserve its data and investigate the keys first.
+
 ## Filesystem boundaries
 - Workspace root is /words inside the container; only read/write under /words.
 - All development tools are installed inside the devcontainer; do not rely on host tools or paths.

@@ -524,6 +524,7 @@ private fun GameScreen() {
     var crosswordGenerationJob by remember { mutableStateOf<Job?>(null) }
     var crosswordGenerationInProgress by remember { mutableStateOf(false) }
     var netPlayEnabled by remember { mutableStateOf(false) }
+    val localServer = rememberLocalServerHost()
     var netConnectionStatus by remember { mutableStateOf(NetConnectionStatus.Off) }
     var netRole by remember { mutableStateOf(NetPlayRole.None) }
     var netHostNeedsUpload by remember { mutableStateOf(false) }
@@ -867,8 +868,8 @@ private fun GameScreen() {
             netNeedsResend = false
         }
     }
-    val netServerUrl = remember(settings.serverIp, settings.serverPort) {
-        buildNetServerUrl(settings.serverIp, settings.serverPort)
+    val netServerUrl = remember(settings.serverIp, settings.serverPort, localServer.state) {
+        resolveNetServerUrl(buildNetServerUrl(settings.serverIp, settings.serverPort), localServer.state)
     }
     val netStats = remember(
         netConnectionStatus,
@@ -1010,7 +1011,7 @@ private fun GameScreen() {
 
     LaunchedEffect(netPlayEnabled, netServerUrl) {
         netWordFeedback.clear()
-        if (netPlayEnabled) {
+        if (netPlayEnabled && netServerUrl != null) {
             val restoredProgress = if (savedNetGameId == gameId && savedNetProgress.participated) {
                 mergeOfflineNetProgress(
                     saved = savedNetProgress,
@@ -1039,7 +1040,7 @@ private fun GameScreen() {
             netConnection.connect(netServerUrl)
         } else {
             netConnection.disconnect()
-            netConnectionStatus = NetConnectionStatus.Off
+            netConnectionStatus = if (netPlayEnabled) NetConnectionStatus.Connecting else NetConnectionStatus.Off
             netRole = NetPlayRole.None
             netHostNeedsUpload = false
             netRoomReady = false
@@ -1052,7 +1053,7 @@ private fun GameScreen() {
     }
 
     LaunchedEffect(netPlayEnabled, netConnectionStatus, netServerUrl) {
-        if (netPlayEnabled && netConnectionStatus == NetConnectionStatus.Disconnected) {
+        if (netPlayEnabled && netServerUrl != null && netConnectionStatus == NetConnectionStatus.Disconnected) {
             delay(NET_PLAY_RETRY_DELAY_MS)
             if (netPlayEnabled && netConnectionStatus == NetConnectionStatus.Disconnected) {
                 netConnectionStatus = NetConnectionStatus.Connecting
@@ -1366,6 +1367,11 @@ private fun GameScreen() {
         if (showSettings) {
             SettingsDialog(
                 current = settings,
+                localServer = localServer,
+                onLocalServerEnabledChange = { enabled ->
+                    netPlayEnabled = enabled
+                    localServer.setEnabled(enabled)
+                },
                 onSave = { updated ->
                     val normalized = updated.copy(
                         maxLetterSetSize = updated.maxLetterSetSize
@@ -1754,6 +1760,8 @@ private fun netPlayStatusLabelResId(
 @Composable
 private fun SettingsDialog(
     current: UserSettings,
+    localServer: LocalServerHost,
+    onLocalServerEnabledChange: (Boolean) -> Unit,
     onSave: (UserSettings) -> Unit,
     onDismiss: () -> Unit
 ) {
@@ -1908,6 +1916,7 @@ private fun SettingsDialog(
                     }
                     SettingsTab.NetPlay -> {
                         Column(verticalArrangement = Arrangement.spacedBy(SETTINGS_DIALOG_SPACING)) {
+                            LocalServerHostSettings(localServer, onLocalServerEnabledChange)
                             Text(
                                 text = stringResource(R.string.settings_net_play_player),
                                 fontWeight = FontWeight.Bold
@@ -1972,13 +1981,15 @@ private fun SettingsDialog(
                                 )
                                 NetPlayLabeledTextField(
                                     labelResId = R.string.settings_net_play_server_ip,
-                                    value = serverIp,
-                                    onValueChange = { serverIp = it }
+                                    value = if (localServer.state.enabled) LOCAL_SERVER_LOOPBACK else serverIp,
+                                    onValueChange = { serverIp = it },
+                                    enabled = !localServer.state.enabled
                                 )
                                 NetPlayLabeledTextField(
                                     labelResId = R.string.settings_net_play_server_port,
-                                    value = serverPortText,
+                                    value = if (localServer.state.enabled) localServer.state.port?.toString().orEmpty() else serverPortText,
                                     onValueChange = { serverPortText = it },
+                                    enabled = !localServer.state.enabled,
                                     keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Number)
                                 )
                             }
@@ -2061,6 +2072,7 @@ private fun NetPlayLabeledTextField(
     value: String,
     onValueChange: (String) -> Unit,
     keyboardOptions: KeyboardOptions = KeyboardOptions.Default,
+    enabled: Boolean = true,
     modifier: Modifier = Modifier
 ) {
     val colors = MaterialTheme.colorScheme
@@ -2078,6 +2090,7 @@ private fun NetPlayLabeledTextField(
         NetPlayFieldSurface(modifier = Modifier.weight(FULL_WEIGHT)) {
             BasicTextField(
                 value = value,
+                enabled = enabled,
                 onValueChange = onValueChange,
                 singleLine = true,
                 keyboardOptions = keyboardOptions,

@@ -16,6 +16,36 @@ require the development shell. Inside the container, use `make help`, `make pair
 `make connect`, `make list`, `make check`, `make build`, and `make install`.
 `make control` inside the container reports that the shell is already open.
 
+## Preserve Android identity
+
+The host directory `.devcontainer/state/android/` is mounted at
+`/home/vscode/.android` in newly created development containers. It preserves
+`debug.keystore`, `adbkey`, `adbkey.pub`, and `adb_known_hosts.pb` across container
+recreation. The directory is excluded from Git. Keep it in a private backup,
+with directory permissions `0700` and identity file permissions `0600`.
+
+The original Words container's existing identity files were copied there and
+verified byte-for-byte before adding the mount. The existing Debug APK and the
+installed Words Debug application were also verified to use the same signing
+certificate. No new signing or ADB keys were generated.
+
+Changing Compose configuration does not add a mount to a running container.
+Until an explicitly authorized recreation, the legacy container continues using
+its internal Android directory. Recheck the saved copies immediately before
+recreation, particularly if ADB pairing state has changed in the meantime.
+Stop and investigate any key mismatch instead of overwriting saved identities.
+The bind mount refuses to create a missing host directory automatically.
+
+Do not remove the container, delete its Android keys, or uninstall the phone
+application to resolve a signing mismatch. Preserve the existing identities
+before any environment maintenance. `make control` itself never recreates the
+container.
+
+ADB defaults in the root `.env` use plain `ADB_HOST=value` and `ADB_PORT=value`
+assignments, accepted by both Make and Docker Compose. The ADB helper normalizes
+older Make-specific assignments when saving defaults while preserving other
+entries and the existing command/environment override behavior.
+
 ## Verify the tooling
 
 Inside the development container, run:
