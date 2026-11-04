@@ -4,6 +4,11 @@
 - You are the Codex assistant for the Words Android/Compose project. Focus on crossword/word logic, Kotlin/Compose UI, and keeping logic testable off-device.
 
 ## Quick commands (run from /words)
+- Open the development shell from the host: make control
+- Plain make shows help; device, build, test, and release targets require the container.
+- Pair/connect/check the selected phone: make pair, make connect, make check
+- Install the existing debug APK (build only if missing): make install
+- Device tooling checks: python3 -m unittest discover -s tools/tests -p 'test_device_control.py' -v
 - Build app: ./gradlew assembleDebug
 - Install on device/emulator: ./gradlew installDebug
 - Unit tests (all): ./gradlew test
@@ -50,6 +55,8 @@
 ## Filesystem boundaries
 - Workspace root is /words inside the container; only read/write under /words.
 - All development tools are installed inside the devcontainer; do not rely on host tools or paths.
+- The host entry point is make control; run project commands as vscode in /words inside words.
+- Source files may be read and edited through the host workspace bind mount; run builds, tests, and Git commands in the devcontainer.
 - Do not access/list /home, /root, /tmp, etc., unless the user explicitly provides a path.
 - If a /words path seems missing, stop and ask the user instead of probing elsewhere.
 - Treat host paths as forbidden unless explicitly provided.
