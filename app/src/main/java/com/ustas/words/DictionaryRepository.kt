@@ -1,5 +1,6 @@
 package com.ustas.words
 
+import android.annotation.SuppressLint
 import android.content.Context
 import android.content.SharedPreferences
 import android.content.pm.PackageManager
@@ -146,6 +147,7 @@ private fun shouldDiscardOverride(context: Context, overrideFile: File): Boolean
     return overrideFile.lastModified() < lastUpdateTimeMs
 }
 
+@SuppressLint("WrongConstant")
 private fun getAppLastUpdateTime(context: Context): Long {
     return runCatching {
         val packageManager = context.packageManager

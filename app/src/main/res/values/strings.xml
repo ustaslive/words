@@ -52,4 +52,19 @@
     <string name="net_play_status_connected">Connected</string>
     <string name="net_play_status_disconnected">Disconnected</string>
     <string name="net_version_mismatch">Version mismatch.\nServer: %1$s\nClient: %2$s\nInstall client version %3$s</string>
+
+    <string name="local_server_host">Host a local server</string>
+    <string name="local_server_starting">Local server: starting…</string>
+    <string name="local_server_stopping">Local server: stopping…</string>
+    <string name="local_server_stopped">Local server: stopped</string>
+    <string name="local_server_running">Local server: running</string>
+    <string name="local_server_failed">Local server failed: %1$s</string>
+    <string name="local_server_connect_instruction">Connect the other phone to the same Wi-Fi network and enter:</string>
+    <string name="local_server_address">IP: %1$s · Port: %2$d</string>
+    <string name="local_server_clients">Connected players: %1$d</string>
+    <string name="local_server_no_wifi">No Wi-Fi address found. Connect to Wi-Fi, then restart the local server.</string>
+    <string name="local_server_lifetime">The server stays on until you disable it here or close the app from recent apps. Net Play controls only your connection.</string>
+    <string name="local_server_notification_channel">Local game server</string>
+    <string name="local_server_notification_title">Words · Local server</string>
+    <string name="local_server_notifications_disabled">Notifications are disabled. Enable Words notifications in Android settings to see the server indicator.</string>
 </resources>

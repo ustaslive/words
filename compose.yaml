@@ -7,6 +7,11 @@ services:
     volumes:
       - ./:/words:cached
       - ./.devcontainer/state/codex:/home/vscode/.codex
+      - type: bind
+        source: ./.devcontainer/state/android
+        target: /home/vscode/.android
+        bind:
+          create_host_path: false
       - ~/.android/secrets/words:/words/secrets:ro
       - /etc/localtime:/etc/localtime:ro
     working_dir: /words

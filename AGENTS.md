@@ -4,6 +4,11 @@
 - You are the Codex assistant for the Words Android/Compose project. Focus on crossword/word logic, Kotlin/Compose UI, and keeping logic testable off-device.
 
 ## Quick commands (run from /words)
+- Open the development shell from the host: make control
+- Plain make shows help; device, build, test, and release targets require the container.
+- Pair/connect/check the selected phone: make pair, make connect, make check
+- Install the existing debug APK (build only if missing): make install
+- Device tooling checks: python3 -m unittest discover -s tools/tests -p 'test_device_control.py' -v
 - Build app: ./gradlew assembleDebug
 - Install on device/emulator: ./gradlew installDebug
 - Unit tests (all): ./gradlew test
@@ -47,9 +52,18 @@
 - Do not force-push or amend without user request.
 - Ask before changing devcontainer or build tooling.
 
+## Preserve Android signing and device trust
+- `.devcontainer/state/android/` holds the current Debug signing key, ADB keys, and ADB pairing state outside the container. It is mounted at `/home/vscode/.android` after container creation.
+- Never delete, replace, or regenerate Android keys as routine troubleshooting. Keep this directory private, excluded from Git, and included in a private backup.
+- Before rebuilding, recreating, removing, or replacing a container, verify that its active Android identity files match the saved host copies. Preserve legacy container keys before adding the mount; never overwrite a saved key on a mismatch.
+- Adding a mount does not change an already-running container. Before a later authorized recreation, recheck the active keys and saved copies, including any newly changed ADB pairing state.
+- Never uninstall the phone application to resolve a signing mismatch without explicit user permission; preserve its data and investigate the keys first.
+
 ## Filesystem boundaries
 - Workspace root is /words inside the container; only read/write under /words.
 - All development tools are installed inside the devcontainer; do not rely on host tools or paths.
+- The host entry point is make control; run project commands as vscode in /words inside words.
+- Source files may be read and edited through the host workspace bind mount; run builds, tests, and Git commands in the devcontainer.
 - Do not access/list /home, /root, /tmp, etc., unless the user explicitly provides a path.
 - If a /words path seems missing, stop and ask the user instead of probing elsewhere.
 - Treat host paths as forbidden unless explicitly provided.
