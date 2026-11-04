@@ -25,14 +25,18 @@ def prompt(label: str, default: str = "") -> str:
 def save_defaults(values: dict[str, str]) -> None:
     path = Path(os.environ.get("ADB_ENV_FILE", ".env"))
     lines = path.read_text().splitlines(keepends=True) if path.exists() else []
-    assignment = re.compile(r"^\s*(?:export\s+)?(ADB_HOST|ADB_PORT)\s*[:+?]?=")
-    lines = [
-        line for line in lines
-        if not ((match := assignment.match(line)) and match.group(1) in values)
-    ]
+    assignment = re.compile(r"^[ \t]*(?:export[ \t]+)?(ADB_HOST|ADB_PORT)[ \t]*[:+?]?=[ \t]*")
+    preserved = []
+    for line in lines:
+        match = assignment.match(line)
+        if match is None:
+            preserved.append(line)
+        elif match.group(1) not in values:
+            preserved.append(f"{match.group(1)}={line[match.end():]}")
+    lines = preserved
     if lines and not lines[-1].endswith("\n"):
         lines[-1] += "\n"
-    lines.extend(f"{name} ?= {value}\n" for name, value in values.items())
+    lines.extend(f"{name}={value}\n" for name, value in values.items())
     temporary_path = None
     try:
         with tempfile.NamedTemporaryFile(mode="w", dir=path.parent, delete=False) as stream:
