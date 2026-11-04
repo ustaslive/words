@@ -14,17 +14,58 @@ Words is an Android word game.
 
 ### Build
 
+From the repository directory on the host, open the existing development container:
+
 ```bash
-./gradlew assembleDebug
+make control
+```
+
+The shell opens in `/words` as `vscode`. VS Code is not required. If the container
+is stopped, the command starts it and stops it again when you exit the shell.
+An already-running container is left running. Only one control shell may be open
+at a time. The command never builds, recreates, or removes the container.
+
+Run `make help` inside the shell for all commands. Build, test, release, and ADB
+commands run only inside the container. Plain `make` shows help in either environment.
+
+Inside the development shell:
+
+```bash
+make build
 ```
 
 ### Run
 
-Connect a device or start an emulator, then:
+Enable wireless debugging on the phone. From the development shell:
 
 ```bash
-./gradlew installDebug
+make pair
+make connect
+make check
+make install
 ```
+
+Use the temporary pairing port and code from **Pair device with pairing code** for
+`pair`. Use the connection port on the main **Wireless debugging** screen for
+`connect`. Pairing remembers the IP address, but never the pairing port or code.
+After validating the IP and port, both commands save the IP before calling ADB,
+even if ADB fails. Only a successful connection saves its connection port.
+Press Enter to reuse saved defaults. Invalid input or cancellation before ADB
+leaves the defaults unchanged; other settings in the file are preserved.
+
+Defaults are stored in the local, Git-ignored `.env` file as `ADB_HOST` and
+`ADB_PORT`. The old `.adb-device-ip` file supplies the initial IP if `ADB_HOST`
+is unset. Explicit Make arguments or environment values override saved defaults.
+
+`make list` shows all devices. `check`, `install`, and `uninstall` select only the
+connected device matching the saved IP. If several connections match, specify
+`ADB_SERIAL` explicitly. USB devices and emulators also require explicit selection,
+for example `make install ADB_SERIAL=emulator-5554`. A missing or ambiguous selection
+fails instead of choosing another device.
+
+`make install` uses the existing debug APK and builds only if it is missing.
+`make all` always builds and then installs. Exit the shell with `exit` or Ctrl+D.
+See [device tooling checks](doc/procedures/device-control.md) for automated verification.
 
 ### Release requirements (devcontainer only)
 
