@@ -16,3 +16,4 @@ dependencyResolutionManagement {
 
 rootProject.name = "Words"
 include(":app")
+include(":local-server")

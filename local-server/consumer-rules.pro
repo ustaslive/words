@@ -1,0 +1,2 @@
+-keep interface com.ustas.words.localserver.ServerCallbacks { *; }
+-keep class * implements com.ustas.words.localserver.ServerCallbacks { *; }

@@ -69,6 +69,7 @@ ENV_HOST = "HOST"
 ENV_PORT = "PORT"
 ENV_WS_PING_INTERVAL_SECONDS = "WS_PING_INTERVAL_SECONDS"
 ENV_WS_PING_TIMEOUT_SECONDS = "WS_PING_TIMEOUT_SECONDS"
+ENV_SERVER_VERSION = "WORDS_SERVER_VERSION"
 
 LOGGER_NAME = "words.server"
 
@@ -288,6 +289,12 @@ def resolve_version_file() -> Path:
 
 
 def read_server_version() -> str:
+    configured = os.getenv(ENV_SERVER_VERSION)
+    if configured is not None:
+        normalized = normalize_version(configured)
+        if not normalized:
+            raise SystemExit(f"{ENV_SERVER_VERSION} must not be empty")
+        return normalized
     version_file = resolve_version_file()
     try:
         raw = version_file.read_text(encoding="utf-8")
