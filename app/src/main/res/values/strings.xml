@@ -32,6 +32,7 @@
     <string name="settings_min_crossword_words">Minimum crossword words: %1$d</string>
     <string name="settings_min_hidden_words">Minimum hidden words: %1$d</string>
     <string name="settings_excluded_letters">Excluded letters</string>
+    <string name="settings_less_frequent_words">Less frequent words</string>
     <string name="settings_tab_general">General</string>
     <string name="settings_tab_net_play">Net Play</string>
     <string name="settings_net_play_player">Player</string>
