@@ -65,6 +65,7 @@ import androidx.compose.material3.Checkbox
 import androidx.compose.material3.DropdownMenu
 import androidx.compose.material3.DropdownMenuItem
 import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Snackbar
 import androidx.compose.material3.SnackbarDuration
 import androidx.compose.material3.SnackbarHost
@@ -189,6 +190,7 @@ private const val LEGACY_KEY_MAX_WORD_LENGTH = "max_word_length"
 private const val KEY_GENERATOR_MIN_CROSSWORD_WORD_COUNT = "generator_min_crossword_word_count"
 private const val KEY_GENERATOR_MIN_HIDDEN_WORD_COUNT = "generator_min_hidden_word_count"
 private const val KEY_GENERATOR_EXCLUDED_LETTERS = "generator_excluded_letters"
+private const val KEY_GENERATOR_LESS_FREQUENT_WORDS = "generator_less_frequent_words"
 private const val KEY_REVIEW_WORDS = "review_words"
 private const val KEY_NET_PLAYER_ID = "net_player_id"
 private const val KEY_NET_PLAYER_NAME = "net_player_name"
@@ -1778,6 +1780,9 @@ private fun SettingsDialog(
     var excludedLetters by remember(current.generator.excludedLetters) {
         mutableStateOf(current.generator.excludedLetters)
     }
+    var lessFrequentWordsText by remember(current.generator.lessFrequentWords) {
+        mutableStateOf(current.generator.lessFrequentWords.joinToString(", "))
+    }
     var selectedTab by remember { mutableStateOf(SettingsTab.General) }
     var playerName by remember(current.playerName) { mutableStateOf(current.playerName) }
     var playerColor by remember(current.playerColor) { mutableStateOf(current.playerColor) }
@@ -1802,10 +1807,11 @@ private fun SettingsDialog(
                         UserSettings(
                             muted = muted,
                             maxLetterSetSize = maxLetterSetSize.roundToInt(),
-                            generator = CrosswordGeneratorConfig(
+                            generator = current.generator.copy(
                                 minCrosswordWordCount = minCrosswordWordCount.roundToInt(),
                                 minHiddenWordCount = minHiddenWordCount.roundToInt(),
-                                excludedLetters = excludedLetters
+                                excludedLetters = excludedLetters,
+                                lessFrequentWords = parseLessFrequentWords(lessFrequentWordsText)
                             ),
                             playerId = current.playerId,
                             playerName = trimmedPlayerName,
@@ -1894,6 +1900,14 @@ private fun SettingsDialog(
                                         .coerceAtLeast(0)
                                 )
                             }
+                            OutlinedTextField(
+                                value = lessFrequentWordsText,
+                                onValueChange = { lessFrequentWordsText = it },
+                                modifier = Modifier.fillMaxWidth(),
+                                label = { Text(text = stringResource(R.string.settings_less_frequent_words)) },
+                                singleLine = true,
+                                keyboardOptions = KeyboardOptions(autoCorrect = false)
+                            )
                             Column(verticalArrangement = Arrangement.spacedBy(SETTINGS_CONTROL_SPACING)) {
                                 Text(text = stringResource(R.string.settings_excluded_letters))
                                 ExcludedLettersPicker(
@@ -3962,7 +3976,10 @@ private fun loadSettings(context: Context): UserSettings {
         ),
         excludedLetters = prefs.getString(KEY_GENERATOR_EXCLUDED_LETTERS, "")
             .orEmpty()
-            .toSet()
+            .toSet(),
+        lessFrequentWords = parseLessFrequentWords(
+            prefs.getString(KEY_GENERATOR_LESS_FREQUENT_WORDS, "").orEmpty()
+        )
     ).normalizedUserSettings()
     val playerName = prefs.getString(KEY_NET_PLAYER_NAME, DEFAULT_NET_PLAYER_NAME) ?: DEFAULT_NET_PLAYER_NAME
     val playerColorId = prefs.getString(KEY_NET_PLAYER_COLOR, NET_PLAYER_COLOR_WHITE) ?: NET_PLAYER_COLOR_WHITE
@@ -4048,6 +4065,7 @@ private fun saveSettings(context: Context, settings: UserSettings) {
             KEY_GENERATOR_EXCLUDED_LETTERS,
             generator.excludedLetters.sorted().joinToString("")
         )
+        .putString(KEY_GENERATOR_LESS_FREQUENT_WORDS, generator.lessFrequentWords.joinToString(", "))
         .putString(KEY_NET_PLAYER_NAME, settings.playerName.trim())
         .putString(KEY_NET_PLAYER_ID, settings.playerId)
         .putString(KEY_NET_PLAYER_COLOR, settings.playerColor.id)

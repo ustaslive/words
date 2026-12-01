@@ -21,6 +21,8 @@ private const val MODE005_MIN_TOP_WORD_COUNT = 1
 private const val MODE005_SINGLETON_COUNT = 1
 private const val MODE005_MIN_REPEAT_DENOMINATOR = 1
 private const val MODE005_EMPTY_WORD_COUNT = 0
+private const val MODE005_LESS_FREQUENT_WORD_REJECTION_CHANCE = 0.90
+private val MODE005_WORD_LIST_SEPARATOR = Regex("""[\s\p{Z},.;]+""")
 
 internal data class Mode005WordStats(
     val frequencies: Map<String, Int>
@@ -112,6 +114,7 @@ internal fun generateCrosswordWithMode005(
     var attemptsUsed = MODE005_ORIGIN_INDEX
     val maxSwapCycles = config.maxLetterSwapCycles.coerceAtLeast(MODE005_INDEX_STEP)
     val maxLayoutAttempts = config.maxLayoutAttempts.coerceAtLeast(MODE005_INDEX_STEP)
+    val lessFrequentWords = normalizeMode005WordSet(config.lessFrequentWords)
 
     while (attemptsUsed < config.maxGenerationAttempts) {
         attemptsUsed += MODE005_INDEX_STEP
@@ -143,10 +146,21 @@ internal fun generateCrosswordWithMode005(
                 break
             }
 
-            val repeatSourceWordSet = fullWordSet.intersect(repeatControlSet)
+            val rejectedWord = if (lessFrequentWords.isEmpty()) {
+                null
+            } else {
+                lessFrequentWords.filter { word ->
+                    word in fullWordSet && random.nextDouble() < MODE005_LESS_FREQUENT_WORD_REJECTION_CHANCE
+                }.randomOrNull(random)
+            }
+            val repeatSourceWordSet = if (rejectedWord == null) {
+                fullWordSet.intersect(repeatControlSet)
+            } else {
+                emptySet()
+            }
             val denominator = max(MODE005_MIN_REPEAT_DENOMINATOR, fullWordSet.size)
             val repeatShare = repeatSourceWordSet.size.toDouble() / denominator.toDouble()
-            if (repeatShare <= config.maxRepeatShareWithControlSet) {
+            if (rejectedWord == null && repeatShare <= config.maxRepeatShareWithControlSet) {
                 val availableWords = fullWordSet.toList()
                 repeat(maxLayoutAttempts) {
                     val layout = buildCrosswordLayout(availableWords, random)
@@ -169,11 +183,14 @@ internal fun generateCrosswordWithMode005(
                 break
             }
 
-            val removedLetter = pickMode005LetterToRemove(
-                seedLetters = seedLetters,
-                repeatSourceWordSet = repeatSourceWordSet,
-                random = random
-            )
+            val removedLetter = if (rejectedWord != null) {
+                val seedCounts = seedLetters.groupingBy { letter -> letter }.eachCount()
+                rejectedWord.groupingBy { letter -> letter }.eachCount()
+                    .filter { (letter, count) -> seedCounts[letter] == count }
+                    .keys.randomOrNull(random)
+            } else {
+                pickMode005LetterToRemove(seedLetters, repeatSourceWordSet, random)
+            }
             if (removedLetter == null) {
                 break
             }
@@ -195,6 +212,12 @@ internal fun generateCrosswordWithMode005(
     return CrosswordGenerationResult.Failure(
         rejectedSeedLetters = rejectedSeedLetters
     )
+}
+
+internal fun parseLessFrequentWords(input: String): Set<String> {
+    return input.splitToSequence(MODE005_WORD_LIST_SEPARATOR)
+        .mapNotNull(::normalizeMode005Word)
+        .toSet()
 }
 
 private fun normalizeMode005Dictionary(dictionary: List<String>): List<String> {

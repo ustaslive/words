@@ -387,6 +387,7 @@ assurance
 assure
 asteroid
 asthma
+astral
 astro
 astronaut
 astronomy
@@ -640,6 +641,7 @@ bidet
 bigger
 biggest
 bike
+biker
 bikini
 bilateral
 bilingual
@@ -787,6 +789,7 @@ boyfriend
 brace
 bracelet
 bracket
+brag
 braid
 brain
 brake
@@ -856,8 +859,10 @@ brown
 browse
 browser
 browsing
+brunet
 brush
 brushing
+brut
 brutal
 brutality
 brutally
@@ -903,6 +908,7 @@ bury
 bush
 business
 bust
+buster
 busy
 butcher
 butler
@@ -1179,6 +1185,7 @@ citation
 cite
 citing
 citizen
+citron
 citrus
 city
 civic
@@ -1192,6 +1199,7 @@ clap
 clarify
 clarity
 clash
+clashing
 class
 classic
 classical
@@ -1249,6 +1257,7 @@ coach
 coaching
 coal
 coalition
+coarse
 coast
 coastal
 coaster
@@ -1574,6 +1583,7 @@ culinary
 cult
 cultural
 culture
+curate
 curator
 cure
 curing
@@ -1666,6 +1676,7 @@ decent
 deception
 decide
 deciding
+decimal
 decision
 decisive
 deck
@@ -1961,6 +1972,7 @@ dozen
 draft
 drafting
 drag
+dragee
 dragging
 dragon
 drain
@@ -2035,6 +2047,7 @@ dust
 dusty
 dutch
 duty
+duvet
 dwarf
 dwell
 dwelling
@@ -2453,6 +2466,7 @@ festive
 fetch
 fetish
 feud
+feudal
 fever
 fewer
 fiat
@@ -2486,6 +2500,7 @@ filming
 filmmaker
 filter
 filtering
+filth
 filthy
 final
 finale
@@ -2625,6 +2640,7 @@ forgive
 forgiven
 forgot
 forgotten
+forint
 fork
 form
 formal
@@ -2649,6 +2665,7 @@ foster
 foto
 fought
 foul
+fouling
 found
 founder
 founding
@@ -2783,6 +2800,7 @@ genius
 genocide
 genome
 genre
+gent
 gentle
 gentleman
 gentlemen
@@ -3087,6 +3105,7 @@ hence
 hepatitis
 herald
 herb
+herbal
 hercules
 herd
 here
@@ -3167,6 +3186,7 @@ hopeful
 hopefully
 hopeless
 hoping
+hopper
 horizon
 hormone
 horn
@@ -3216,12 +3236,14 @@ hungry
 hunt
 hunter
 hunting
+hurdle
 hurricane
 hurry
 hurt
 hurting
 husband
 hustle
+hustler
 hustling
 hybrid
 hydraulic
@@ -3326,6 +3348,7 @@ infant
 infantry
 infect
 infection
+infer
 inferior
 infinite
 infinity
@@ -3592,6 +3615,7 @@ lash
 last
 lasting
 lastly
+latch
 late
 lately
 latent
@@ -3775,6 +3799,7 @@ login
 logo
 lone
 lonely
+loner
 long
 longer
 longest
@@ -3803,6 +3828,7 @@ lotto
 lotus
 loud
 louder
+loudest
 loudly
 lounge
 louse
@@ -4167,6 +4193,7 @@ morel
 moreover
 morning
 moron
+morph
 mortal
 mortality
 mortar
@@ -4193,6 +4220,7 @@ mounting
 mourning
 mouse
 mouth
+movable
 move
 movement
 mover
@@ -4408,6 +4436,7 @@ occupying
 occur
 occurring
 ocean
+octane
 octet
 oddly
 odor
@@ -4822,6 +4851,7 @@ plumbing
 plural
 plus
 pneumonia
+poach
 pocket
 podium
 poem
@@ -4988,6 +5018,7 @@ printer
 printing
 prior
 priority
+prism
 prison
 prisoner
 privacy
@@ -5088,6 +5119,7 @@ pumping
 pumpkin
 punch
 punching
+pundit
 punish
 punishing
 punk
@@ -5098,6 +5130,7 @@ purchase
 pure
 purely
 purge
+purist
 purity
 purple
 purpose
@@ -5120,6 +5153,7 @@ quantity
 quantum
 quark
 quarry
+quart
 quarter
 quarterly
 quartet
@@ -5146,6 +5180,7 @@ quota
 quotation
 quote
 quoting
+quran
 rabbi
 rabbit
 race
@@ -5246,6 +5281,7 @@ reboot
 rebound
 rebuild
 rebuilt
+rebus
 recall
 receipt
 receive
@@ -5401,6 +5437,7 @@ request
 require
 requiring
 resale
+rescale
 rescue
 research
 resemble
@@ -5484,6 +5521,7 @@ rich
 richer
 richest
 ridden
+riddle
 ride
 rider
 ridge
@@ -5659,6 +5697,7 @@ satire
 satisfy
 saturate
 saturday
+saturn
 sauce
 sausage
 savage
@@ -5812,6 +5851,7 @@ session
 setter
 setting
 settle
+settler
 settling
 setup
 seven
@@ -5842,6 +5882,7 @@ shameful
 shampoo
 shape
 shaping
+shard
 share
 sharing
 shark
@@ -5991,6 +6032,7 @@ sleeve
 slender
 slept
 slice
+slicer
 slick
 slid
 slide
@@ -6125,6 +6167,7 @@ spaghetti
 spain
 spam
 span
+spaniel
 spanning
 spare
 spark
@@ -6759,6 +6802,7 @@ toner
 tongue
 tonic
 tonight
+tonus
 took
 tool
 toolset
@@ -6794,6 +6838,7 @@ township
 toxic
 toxicity
 trace
+tracer
 tracing
 track
 tracker
@@ -6813,6 +6858,7 @@ trail
 trailer
 trailing
 train
+trainee
 trainer
 training
 trait
@@ -6901,6 +6947,7 @@ tuition
 tulip
 tumor
 tuna
+tundra
 tune
 tuner
 tuning
@@ -7225,6 +7272,7 @@ warship
 wartime
 wary
 wash
+washer
 washing
 wasp
 waste

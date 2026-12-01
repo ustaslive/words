@@ -18,7 +18,8 @@ internal data class CrosswordGeneratorConfig(
     val maxGenerationAttempts: Int = MAX_CROSSWORD_GENERATION_ATTEMPTS,
     val maxLetterSwapCycles: Int = DEFAULT_MAX_LETTER_SWAP_CYCLES,
     val maxLayoutAttempts: Int = DEFAULT_MAX_LAYOUT_ATTEMPTS,
-    val maxRepeatShareWithControlSet: Double = DEFAULT_MAX_REPEAT_SHARE
+    val maxRepeatShareWithControlSet: Double = DEFAULT_MAX_REPEAT_SHARE,
+    val lessFrequentWords: Set<String> = emptySet()
 )
 
 internal fun CrosswordGeneratorConfig.normalizedUserSettings(): CrosswordGeneratorConfig {
