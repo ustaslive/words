@@ -1,0 +1,162 @@
+[dictionary.add]
+weed - unwanted plant
+forint - Hungarian currency
+purist - person who insists on strict standards
+rescale - change the scale
+curate - select and organize
+gent - gentleman (informal)
+dagger - short pointed blade
+pulsar - pulsating star
+mantle - cloak or fireplace surround
+shard - fragment
+infer - draw a conclusion
+coarse - rough or large-grained
+trainee - person undergoing training
+duvet - quilted bed covering
+settler - person who settles in a new place
+later - afterward
+fare - charge for travel
+citron - citrus fruit
+riot - violent public disturbance
+rave - dance party or speak enthusiastically
+fouling - contamination or a rules violation
+dragee - sugar-coated confection
+spaniel - type of dog
+hustler - resourceful or enterprising person
+decimal - based on ten
+poach - hunt illegally or cook in liquid
+octane - hydrocarbon
+side - a face or aspect of something
+slave - enslaved person
+hurdle - obstacle
+input - contribution or data entered
+movable - able to be moved
+morph - change form
+brunet - dark-haired man
+buster - someone who breaks things (informal)
+ratio - proportional relationship
+loner - person who prefers solitude
+send - dispatch
+feudal - relating to feudalism
+tundra - treeless cold-region plain
+pundit - expert or commentator
+astral - relating to the stars
+hassle - inconvenience or trouble
+washer - flat ring or washing machine
+prism - optical prism
+sank - past tense of sink
+latch - fastener
+brag - boast
+filth - dirt
+earl - title of nobility
+felon - person convicted of a felony
+brut - dry Champagne
+quart - unit of volume
+torque - turning force
+rebus - picture puzzle
+riddle - puzzle
+hopper - container that feeds material into a machine
+tracer - something that marks or follows a path
+biker - bicyclist
+ponder - think about
+clashing - colliding or conflicting
+gash - deep cut
+slicer - slicing machine
+grenade - explosive device
+salient - prominent or noticeable
+brawl - fight
+herbal - relating to herbs
+loudest - superlative of loud
+blue - color
+saturn - proper noun (planet Saturn)
+tonus - specialist medical term
+mars - proper noun (planet Mars) or third-person singular form of mar
+quran
+
+[dictionary.remove]
+dito - misspelling of ditto
+saling - invalid entry (sailing or selling)
+nota - Latinism, not a standalone English word
+pitard - invalid entry (petard)
+scrable - misspelling of scrabble
+menisk - invalid entry (meniscus)
+lastic - invalid entry (elastic)
+vexel - specialist computer graphics term
+barbie - proper noun or brand
+puriest - invalid entry (purest)
+shader - specialist 3D graphics term
+azimut - misspelling of azimuth
+dosier - misspelling of dossier
+virtuose - misspelling of virtuoso
+nobel - proper noun (Nobel)
+muscot - misspelling of mascot or muscat
+mant - invalid entry
+etalon - specialist optics term
+valent - specialist chemistry term
+malest - invalid entry
+malestor - invalid entry
+termo - invalid entry (thermo)
+zarin - invalid entry (sarin)
+granit - misspelling of granite
+straus - invalid entry (proper name or transliteration)
+minoga - invalid entry (transliteration, English equivalent lamprey)
+winer - misspelling of winner or whiner
+plause - invalid entry (applause or pause)
+padre - religious or specialist term
+deew - invalid entry
+vecary - invalid entry
+prix - French word (Grand Prix)
+rebase - specialist computing or finance term
+diametr - misspelling of diameter
+metalic - misspelling of metallic
+batn - invalid entry
+milage - rare or obsolete spelling of mileage
+pion - specialist physics term
+plintus - invalid entry (transliteration, English equivalent baseboard or plinth)
+myst - invalid entry (mist)
+strow - archaic form of strew
+bemol - non-English entry (English equivalent flat)
+leed - invalid entry (lead)
+decel - abbreviation of deceleration
+damen - invalid entry
+paris - proper noun (Paris)
+weatl - invalid entry
+bulgary - misspelling of burglary
+bulgar - proper noun or ethnonym
+impare - misspelling of impair
+pharm - abbreviation of pharmacy
+diablo - Spanish word or game title
+flatch - invalid entry
+fletch - specialist archery term for adding feathers to an arrow
+frowing - misspelling of frowning
+quadro - invalid entry (brand)
+quatro - invalid entry
+seagul - misspelling of seagull
+acter - misspelling of actor
+tazer - misspelling of taser
+docier - misspelling of dossier
+tourne - specialist French culinary term
+set - shorter than the minimum word length
+gouse - invalid entry (goose or house)
+liase - misspelling of liaise
+amen - religious term
+tonel - invalid entry (tunnel)
+rhime - misspelling of rhyme
+toxine - misspelling of toxin
+quoran - misspelling of Quran, a religious term
+
+[forbidden.add]
+hitler - proper noun unsuitable for the game
+coitus - sexual intercourse, unsuitable for children's games
+molest - harass or assault, unsuitable for children's games
+bitch - profanity
+rectal - anatomical adjective unsuitable for children's games
+pedo - offensive slang unsuitable for children's games
+sperm - reproductive term unsuitable for children's games
+fecal - anatomical adjective unsuitable for children's games
+randy - sexually aroused, unsuitable for children's games
+asshole - strong profanity
+climax - culmination
+molestor - kkk
+
+[forbidden.remove]
